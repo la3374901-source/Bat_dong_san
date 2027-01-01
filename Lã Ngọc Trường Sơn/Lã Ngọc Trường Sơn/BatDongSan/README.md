@@ -1,7 +1,5 @@
 # API Quản lý bất động sản
 
-Hệ thống gồm API xây dựng trên ASP.NET Core, Gateway, giao diện web AngularJS và cơ sở dữ liệu SQL Server. Ứng dụng hỗ trợ quản lý dự án, căn hộ và tin đăng; tìm kiếm, gửi yêu cầu mua/thuê; xử lý KYC, ký hợp đồng điện tử bằng OTP, hóa đơn, hoa hồng và báo cáo.
-
 ## Cấu trúc
 
 | Thư mục | Nội dung |
