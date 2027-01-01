@@ -1,9 +1,0 @@
-[
-  {
-    "Name": "Gateway + API",
-    "Projects": [
-      { "Path": "API\\API.csproj", "Action": "Start" },
-      { "Path": "Gateway\\Gateway.csproj", "Action": "Start" }
-    ]
-  }
-]
