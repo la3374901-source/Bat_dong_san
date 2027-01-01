@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết tin đăng</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/chitiettin.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="ChiTietTinCtrl" ng-cloak>
+    <bds-header trang="{{trangMenu}}"></bds-header>
+
+    <main class="container" ng-if="tin">
+        <div class="tieu-de">
+            <h1>{{tin.tieuDe}}</h1>
+            <div>
+                <a class="btn btn-outline-secondary btn-sm" ng-if="laChu && tin.trangThai !== 'Đã giao dịch'"
+                   ng-href="dangtin.html?id={{tin.maTinDang}}">Sửa tin / ảnh</a>
+                <button class="btn btn-primary btn-sm" ng-if="laChu && (tin.trangThai === 'Nháp' || tin.trangThai === 'Trả lại')"
+                        ng-click="GuiDuyet()">Gửi duyệt</button>
+                <a class="btn btn-primary btn-sm" ng-if="lapDuocHopDong" ng-href="laphopdong.html?maTinDang={{tin.maTinDang}}">Lập hợp đồng</a>
+                <button class="btn btn-outline-danger btn-sm" ng-if="laChu || laAdmin" ng-click="Xoa()">Xóa tin</button>
+            </div>
+        </div>
+
+        <div class="alert alert-danger" ng-if="tin.lyDoTraLai">Lý do trả lại: {{tin.lyDoTraLai}}</div>
+
+        <div class="row">
+            <div class="col-lg-7 mb-3">
+                <img class="anh-tin mb-2" ng-if="anhChon" ng-src="{{host + anhChon.duongDanAnh}}" alt="Ảnh căn hộ">
+                <img class="anh-tin" ng-if="!anhChon" ng-src="{{tin.maCanHo | anhMau}}" alt="Tin chưa có ảnh, đây là ảnh minh họa">
+                <div class="luoi-anh" ng-if="tin.hinhAnh.length > 1">
+                    <a href="" ng-repeat="a in tin.hinhAnh" ng-click="Chon(a)">
+                        <img class="anh-tin" ng-src="{{host + a.duongDanAnh}}" alt="Ảnh {{$index + 1}}">
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="khung mb-3" ng-if="laAdmin && tin.trangThai === 'Chờ duyệt'">
+                    <h5>Kiểm duyệt</h5>
+                    <div class="form-group">
+                        <label>Tỷ lệ hoa hồng (%), để trống là giữ {{tin.tyLeHoaHong}}%</label>
+                        <input type="number" min="0" max="100" step="0.1" class="form-control" ng-model="duyet.tyLeHoaHong">
+                    </div>
+                    <button class="btn btn-primary" ng-click="Duyet()">Phê duyệt</button>
+                    <button class="btn btn-outline-danger" ng-click="TraLai()">Trả lại</button>
+                </div>
+
+                <div class="khung mb-3" ng-if="tin.trangThai === 'Đã duyệt' && (laKhach || khachVangLai)">
+                    <h5>Bạn quan tâm căn này?</h5>
+                    <p class="mb-0" ng-if="khachVangLai"><a href="dangnhap.html">Đăng nhập</a> để gửi yêu cầu tới môi giới.</p>
+                    <div ng-if="laKhach && !daGui">
+                        <textarea class="form-control mb-2" rows="3" maxlength="1000" ng-model="yeuCau.noiDung"
+                                  placeholder="Lời nhắn cho môi giới (không bắt buộc)"></textarea>
+                        <button class="btn btn-primary btn-block" ng-click="GuiYeuCau()">Gửi yêu cầu mua / thuê</button>
+                    </div>
+                    <p class="mb-0 text-success" ng-if="daGui">Đã gửi. Xem tại <a href="yeucau.html">Yêu cầu</a>.</p>
+                </div>
+
+                <div class="khung mb-3">
+                    <div class="gia mb-1">{{tin.giaNiemYet | tien}}<span ng-if="tin.loaiGiaoDich === 'Cho thuê'">/tháng</span></div>
+                    <span class="badge badge-light">{{tin.loaiGiaoDich}}</span>
+                    <span class="badge {{tin.trangThai | mauTrangThai}}">{{tin.trangThai}}</span>
+                    <table class="table table-sm mt-3 mb-0">
+                        <tr><td>Căn hộ</td><td>{{tin.maSoCan}} · tầng {{tin.tang}}</td></tr>
+                        <tr><td>Diện tích</td><td>{{tin.dienTich}} m² · {{tin.soPhongNgu}} PN · {{tin.soPhongTam}} WC</td></tr>
+                        <tr><td>Dự án</td><td>{{tin.tenDuAn}}</td></tr>
+                        <tr><td>Địa chỉ</td><td>{{tin.diaChi}}, {{tin.phuongXa}}, {{tin.tinhThanh}}</td></tr>
+                        <tr><td>Môi giới</td><td>{{tin.tenMoiGioi}} · {{tin.sdtMoiGioi}}</td></tr>
+                        <tr ng-if="tin.tyLeHoaHong !== null"><td>Hoa hồng</td><td>{{tin.tyLeHoaHong}}%</td></tr>
+                    </table>
+                </div>
+                <div class="khung" ng-if="tin.moTa">
+                    <h5>Mô tả</h5>
+                    <div style="white-space: pre-line">{{tin.moTa}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3" ng-if="lichSu.length">
+            <h5>Lịch sử tin</h5>
+            <table class="table table-sm">
+                <tr ng-repeat="l in lichSu">
+                    <td>{{l.ngayTao | date:'dd/MM/yyyy HH:mm'}}</td>
+                    <td>{{tenHanhDong[l.hanhDong] || l.hanhDong}}</td>
+                    <td>{{l.nguoiThucHien}}</td>
+                </tr>
+            </table>
+        </div>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

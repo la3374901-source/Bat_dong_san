@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập hợp đồng</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/laphopdong.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="LapHopDongCtrl" ng-cloak>
+    <bds-header trang="hopdong"></bds-header>
+
+
+    <main class="container">
+        <div class="tieu-de"><h1>Lập hợp đồng</h1></div>
+        <div class="row" ng-if="tin">
+            <div class="col-lg-4 mb-3">
+                <div class="khung">
+                    <h5><a ng-href="chitiettin.html?id={{tin.maTinDang}}">{{tin.tieuDe}}</a></h5>
+                    <div class="gia">{{tin.giaNiemYet | tien}}<span ng-if="choThue">/tháng</span></div>
+                    <div class="small">Căn {{tin.maSoCan}} · {{tin.tenDuAn}}</div>
+                    <span class="badge" ng-class="tin.trangThai | mauTrangThai">{{tin.trangThai}}</span>
+                    <span class="badge" ng-class="tin.trangThaiCanHo | mauTrangThai">{{tin.trangThaiCanHo}}</span>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <form class="khung" ng-submit="Luu()">
+                    <div class="form-group">
+                        <label>Email khách hàng (khách phải đã xác minh KYC)</label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" ng-model="form.emailKhachHang" required>
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-secondary" ng-click="KiemTraKhach()">Kiểm tra</button>
+                            </div>
+                        </div>
+                        <small ng-if="khach">{{khach.hoTen}} <span class="badge" ng-class="khach.trangThaiKyc | mauTrangThai">KYC: {{khach.trangThaiKyc}}</span></small>
+                        <small class="text-danger" ng-if="khongThay">Không tìm thấy khách hàng với email này.</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Ngày bắt đầu<span ng-if="!choThue"> (không bắt buộc)</span></label>
+                            <input type="date" class="form-control" ng-model="thoiHan.batDau" ng-required="choThue">
+                        </div>
+                        <div class="form-group col-md-6" ng-if="choThue">
+                            <label>Ngày kết thúc</label>
+                            <input type="date" class="form-control" ng-model="thoiHan.ketThuc" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tổng giá trị (đ), để trống để tính theo giá tin<span ng-if="choThue"> × số tháng</span></label>
+                        <input type="number" min="1" class="form-control" ng-model="form.tongGiaTri">
+                        <small class="text-muted" ng-if="form.tongGiaTri">{{form.tongGiaTri | dong}}</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Mẫu hợp đồng</label>
+                        <select class="form-control" ng-model="form.maMau" ng-options="m.maMau as m.tenMau for m in danhSachMau">
+                            <option value="">Mẫu mặc định</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nội dung riêng (để trống để dùng mẫu)</label>
+                        <textarea class="form-control" rows="5" ng-model="form.noiDung"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tạo hợp đồng nháp</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

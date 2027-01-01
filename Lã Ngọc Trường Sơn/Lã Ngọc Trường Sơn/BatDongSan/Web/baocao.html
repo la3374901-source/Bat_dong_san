@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo & thống kê</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/baocao.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="BaoCaoCtrl" ng-cloak>
+    <bds-header trang="baocao"></bds-header>
+
+
+    <main class="container">
+        <div class="tieu-de">
+            <h1>Báo cáo &amp; thống kê</h1>
+            <form class="form-inline" ng-submit="Tai()">
+                <label class="mr-1 small">Từ</label>
+                <input type="date" class="form-control form-control-sm mr-2" ng-model="khoang.tuNgay" required>
+                <label class="mr-1 small">đến</label>
+                <input type="date" class="form-control form-control-sm mr-2" ng-model="khoang.denNgay" required>
+                <button type="submit" class="btn btn-sm btn-primary mr-2">Xem</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" ng-click="TaiPdf()">Xuất PDF</button>
+            </form>
+        </div>
+
+        <div ng-if="baoCao">
+            <div class="luoi-so mb-3">
+                <div class="khung"><div class="nhan-so">Tin đăng mới</div><div class="so-lon">{{baoCao.tongHop.soTinDang}}</div></div>
+                <div class="khung"><div class="nhan-so">Hợp đồng đã ký</div><div class="so-lon">{{baoCao.tongHop.soHopDongDaKy}}</div></div>
+                <div class="khung"><div class="nhan-so">Giá trị hợp đồng</div><div class="so-lon">{{baoCao.tongHop.giaTriHopDong | tien}}</div></div>
+                <div class="khung"><div class="nhan-so">Doanh thu đã thu</div><div class="so-lon">{{baoCao.tongHop.doanhThu | tien}}</div></div>
+                <div class="khung"><div class="nhan-so">Hoa hồng</div><div class="so-lon">{{baoCao.tongHop.tongHoaHong | tien}}</div></div>
+            </div>
+
+            <div class="khung mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
+                    <h5 class="mb-0">{{xem.chiSo.ten}} theo tháng</h5>
+                    <select class="form-control form-control-sm w-auto" ng-model="xem.chiSo" ng-change="TinhCot()"
+                            ng-options="c as c.ten for c in chiSo"></select>
+                </div>
+                <p class="text-muted mb-0" ng-if="!baoCao.theoThang.length">Không có số liệu trong khoảng này.</p>
+                <div class="hang-cot" ng-repeat="t in baoCao.theoThang"
+                     title="Tháng {{t.thang | date:'MM/yyyy'}}: {{t.soHopDong}} hợp đồng, giá trị {{t.giaTriHopDong | dong}}, doanh thu {{t.doanhThu | dong}}, hoa hồng {{t.hoaHong | dong}}">
+                    <span class="ten-cot">{{t.thang | date:'MM/yyyy'}}</span>
+                    <span class="nen-cot"><span class="cot" ng-style="{width: PhanTram(t[xem.chiSo.ma], lonNhat) + '%'}"></span></span>
+                    <span class="so-cot">{{xem.chiSo.ma === 'soHopDong' ? t.soHopDong : (t[xem.chiSo.ma] | tien)}}</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-5 mb-3">
+                    <div class="khung h-100">
+                        <h5>Tin đăng theo trạng thái</h5>
+                        <div class="hang-cot" ng-repeat="t in baoCao.tinTheoTrangThai" title="{{t.trangThai}}: {{t.soLuong}} tin">
+                            <span class="ten-cot">{{t.trangThai}}</span>
+                            <span class="nen-cot"><span class="cot" ng-style="{width: PhanTram(t.soLuong, tinNhieuNhat) + '%'}"></span></span>
+                            <span class="so-cot">{{t.soLuong}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 mb-3">
+                    <div class="khung h-100 table-responsive">
+                        <h5>Theo môi giới</h5>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Môi giới</th><th class="text-right">Hợp đồng</th><th class="text-right">Giá trị</th><th class="text-right">Hoa hồng</th></tr></thead>
+                            <tbody>
+                                <tr ng-repeat="m in baoCao.theoMoiGioi">
+                                    <td>{{m.hoTen}}</td>
+                                    <td class="text-right">{{m.soHopDong}}</td>
+                                    <td class="text-right">{{m.giaTriHopDong | tien}}</td>
+                                    <td class="text-right">{{m.hoaHong | tien}}</td>
+                                </tr>
+                                <tr ng-if="!baoCao.theoMoiGioi.length"><td colspan="4" class="text-muted">Không có số liệu.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <details class="khung">
+                <summary>Bảng số liệu theo tháng</summary>
+                <div class="table-responsive mt-2">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Tháng</th><th class="text-right">Hợp đồng</th><th class="text-right">Giá trị hợp đồng</th><th class="text-right">Doanh thu</th><th class="text-right">Hoa hồng</th></tr></thead>
+                        <tbody>
+                            <tr ng-repeat="t in baoCao.theoThang">
+                                <td>{{t.thang | date:'MM/yyyy'}}</td>
+                                <td class="text-right">{{t.soHopDong}}</td>
+                                <td class="text-right">{{t.giaTriHopDong | dong}}</td>
+                                <td class="text-right">{{t.doanhThu | dong}}</td>
+                                <td class="text-right">{{t.hoaHong | dong}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </div>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

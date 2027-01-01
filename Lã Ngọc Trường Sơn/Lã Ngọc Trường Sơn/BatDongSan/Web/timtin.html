@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm căn hộ</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/timtin.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="TimTinCtrl" ng-cloak>
+    <bds-header trang="timtin"></bds-header>
+
+
+    <section class="banner">
+        <div class="container">
+            <p>Tìm căn hộ đang bán và cho thuê</p>
+            <form class="o-tim" ng-submit="Tim()">
+                <input class="form-control" ng-model="loc.tuKhoa" placeholder="Tiêu đề, dự án, địa chỉ">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            </form>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="row">
+            <aside class="col-lg-3 mb-3">
+                <form class="khung" ng-submit="Tim()">
+                    <h5>Bộ lọc</h5>
+                    <div class="form-group">
+                        <label>Loại giao dịch</label>
+                        <select class="form-control form-control-sm" ng-model="loc.loaiGiaoDich">
+                            <option value="">Tất cả</option>
+                            <option>Bán</option>
+                            <option>Cho thuê</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tỉnh / thành</label>
+                        <input class="form-control form-control-sm" ng-model="loc.tinhThanh" placeholder="VD: Hà Nội">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>Giá từ (đ)</label>
+                            <input type="number" min="0" class="form-control form-control-sm" ng-model="loc.giaTu">
+                        </div>
+                        <div class="form-group col">
+                            <label>đến</label>
+                            <input type="number" min="0" class="form-control form-control-sm" ng-model="loc.giaDen">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>Diện tích từ (m²)</label>
+                            <input type="number" min="0" class="form-control form-control-sm" ng-model="loc.dienTichTu">
+                        </div>
+                        <div class="form-group col">
+                            <label>đến</label>
+                            <input type="number" min="0" class="form-control form-control-sm" ng-model="loc.dienTichDen">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Số phòng ngủ</label>
+                        <input type="number" min="0" class="form-control form-control-sm" ng-model="loc.soPhongNgu">
+                    </div>
+                    <div class="form-group">
+                        <label>Sắp xếp</label>
+                        <select class="form-control form-control-sm" ng-model="loc.sapXep">
+                            <option value="moi_nhat">Mới nhất</option>
+                            <option value="gia_tang">Giá tăng dần</option>
+                            <option value="gia_giam">Giá giảm dần</option>
+                            <option value="dien_tich_tang">Diện tích tăng dần</option>
+                            <option value="dien_tich_giam">Diện tích giảm dần</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm btn-block">Lọc</button>
+                </form>
+            </aside>
+
+            <section class="col-lg-9">
+                <p class="text-muted" ng-if="ketQua && !ketQua.duLieu.length">Không có tin phù hợp.</p>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6 mb-3" ng-repeat="t in ketQua.duLieu">
+                        <a class="the text-reset" ng-href="chitiettin.html?id={{t.maTinDang}}">
+                            <img class="the-anh" ng-src="{{t.anhDaiDien ? host + t.anhDaiDien : (t.maCanHo | anhMau)}}" alt="Ảnh căn hộ">
+                            <div class="the-than">
+                                <span class="badge badge-light">{{t.loaiGiaoDich}}</span>
+                                <div class="font-weight-bold my-1">{{t.tieuDe}}</div>
+                                <div class="gia">{{t.giaNiemYet | tien}}<span ng-if="t.loaiGiaoDich === 'Cho thuê'">/tháng</span></div>
+                                <div class="small">{{t.dienTich}} m² · {{t.soPhongNgu}} PN · {{t.soPhongTam}} WC · tầng {{t.tang}}</div>
+                                <div class="small text-muted">{{t.tenDuAn}} · {{t.phuongXa}}, {{t.tinhThanh}}</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <bds-phan-trang tong="ketQua.tongSoBanGhi" loc="loc" tai="Tai()"></bds-phan-trang>
+            </section>
+        </div>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

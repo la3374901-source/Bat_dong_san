@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>API</name>
+    </assembly>
+    <members>
+        <member name="T:API.BackgroundJobs.ChayPdfNen">
+            <summary>Job nền: tạo PDF hợp đồng vừa ký rồi báo cho khách.</summary>
+        </member>
+        <member name="T:API.BackgroundJobs.HangDoiPdf">
+            <summary>
+            Hàng đợi trong bộ nhớ. Tắt ứng dụng thì việc đang chờ bị mất, nhưng không sao:
+            API tải PDF sẽ tự tạo lại khi chưa có tệp.
+            </summary>
+        </member>
+        <member name="M:API.Controllers.BaoCaoController.TongQuan(Model.BaoCaoLocModel)">
+            <summary>[Admin] Dashboard: số tin, số hợp đồng, doanh thu, hoa hồng theo kỳ.</summary>
+        </member>
+        <member name="M:API.Controllers.BaoCaoController.TongQuanPdf(Model.BaoCaoLocModel)">
+            <summary>[Admin] Xuất báo cáo tổng quan ra PDF.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.TimKiem(Model.CanHoTimKiemModel)">
+            <summary>[Tất cả] Tìm căn hộ theo vị trí, lọc giá/diện tích/trạng thái, sắp xếp, phân trang.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.LayChiTiet(System.Int32)">
+            <summary>[Tất cả] Chi tiết căn hộ.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.Them(Model.CanHoThemModel)">
+            <summary>[Admin] Thêm căn hộ vào dự án. Mã căn không trùng trong dự án.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.CapNhat(System.Int32,Model.CanHoCapNhatModel)">
+            <summary>[Admin] Sửa căn hộ (ghi Audit log giá trị cũ/mới).</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.XoaMem(System.Int32)">
+            <summary>[Admin] Xóa mềm căn hộ. Bị chặn nếu đang giao dịch / có tin hiệu lực.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.NhapCsv(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>[Admin] Nhập căn hộ từ CSV. Cột: KyHieuDuAn, MaSoCan, Tang, DienTich, GiaBan, GiaChoThue, SoPhongNgu, SoPhongTam.</summary>
+        </member>
+        <member name="M:API.Controllers.CanHoController.XuatCsv(Model.CanHoTimKiemModel)">
+            <summary>[Admin] Xuất danh sách căn hộ (theo bộ lọc) ra CSV.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.TimKiem(Model.DuAnTimKiemModel)">
+            <summary>[Tất cả] Tìm kiếm dự án theo vị trí, sắp xếp, phân trang.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.LayChiTiet(System.Int32)">
+            <summary>[Tất cả] Chi tiết dự án, kèm số căn đã nhập và còn trống.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.Them(Model.DuAnThemModel)">
+            <summary>[Admin] Khởi tạo dự án.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.CapNhat(System.Int32,Model.DuAnCapNhatModel)">
+            <summary>[Admin] Sửa dự án (ghi Audit log giá trị cũ/mới).</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.XoaMem(System.Int32)">
+            <summary>[Admin] Xóa mềm dự án. Bị chặn nếu còn căn đang giao dịch / có tin hiệu lực.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.NhapCsv(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>[Admin] Nhập dự án từ CSV. Cột: KyHieuDuAn, TenDuAn, DiaChi, PhuongXa, TinhThanh, ChuDauTu, TongSoCan.</summary>
+        </member>
+        <member name="M:API.Controllers.DuAnController.XuatCsv(Model.DuAnTimKiemModel)">
+            <summary>[Admin] Xuất danh sách dự án (theo bộ lọc) ra CSV.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.DanhSach(Model.HoaDonTimKiemModel)">
+            <summary>[Admin: tất cả | Khách hàng: của mình] Danh sách hóa đơn.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.LayChiTiet(System.Int32)">
+            <summary>[Admin | Khách hàng: của mình] Chi tiết hóa đơn.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.Lap(Model.HoaDonLapModel)">
+            <summary>[Admin] Lập hóa đơn cho hợp đồng Đã ký (nhiều đợt, tổng không vượt giá trị hợp đồng).</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.CapNhat(System.Int32,Model.HoaDonCapNhatModel)">
+            <summary>[Admin] Sửa hóa đơn Chưa thanh toán.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.XacNhanThanhToan(System.Int32)">
+            <summary>[Admin] Xác nhận đã thu tiền; sau đó hóa đơn bị khóa.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.Huy(System.Int32,Model.LyDoModel)">
+            <summary>[Admin] Hủy hóa đơn Chưa thanh toán, bắt buộc nhập lý do.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaDonController.Pdf(System.Int32)">
+            <summary>[Admin | Khách hàng: của mình] Tải hóa đơn PDF.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaHongController.DanhSach(Model.HoaHongTimKiemModel)">
+            <summary>[Admin: tất cả | Môi giới: của mình] Hoa hồng (sinh tự động khi hợp đồng được ký).</summary>
+        </member>
+        <member name="M:API.Controllers.HoaHongController.DoanhThuCaNhan(Model.KhoangNgayModel)">
+            <summary>[Môi giới] Tổng doanh thu và hoa hồng cá nhân theo ngày ký hợp đồng.</summary>
+        </member>
+        <member name="M:API.Controllers.HoaHongController.ChiTra(System.Int32)">
+            <summary>[Admin] Xác nhận đã chi trả hoa hồng.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.Mau(System.String)">
+            <summary>[Môi giới, Admin] Mẫu hợp đồng. loaiHopDong: Mua bán | Cho thuê; bỏ trống là tất cả.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.DanhSach(Model.HopDongTimKiemModel)">
+            <summary>[Tất cả vai trò] Admin: mọi hợp đồng; môi giới: hợp đồng phụ trách; khách: của mình (trừ Nháp).</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.LayChiTiet(System.Int32)">
+            <summary>Chi tiết và nội dung phiên bản hiện hành.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.PhienBan(System.Int32)">
+            <summary>[Môi giới phụ trách, Admin] Lịch sử các phiên bản điều khoản.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.Tao(Model.HopDongTaoModel)">
+            <summary>[Môi giới, Admin] Lập hợp đồng Nháp từ tin Đã duyệt cho khách đã KYC. Căn chuyển Đang giao dịch.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.SuaDieuKhoan(System.Int32,Model.HopDongDieuKhoanModel)">
+            <summary>[Môi giới, Admin] Sửa điều khoản khi chưa ký; mỗi lần sửa tăng 1 phiên bản.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.GuiKy(System.Int32)">
+            <summary>[Môi giới, Admin] Gửi khách ký: Nháp sang Chờ ký.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.Huy(System.Int32,Model.LyDoModel)">
+            <summary>[Môi giới, Admin] Hủy hợp đồng chưa ký, mở lại căn hộ.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.ThanhLy(System.Int32)">
+            <summary>[Admin] Thanh lý hợp đồng thuê đã ký: căn trở lại Còn trống.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.GuiOtp(System.Int32)">
+            <summary>[Khách hàng] Bước 1 khi ký: tạo mã OTP (hiệu lực 5 phút).</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.Ky(System.Int32,Model.HopDongKyModel)">
+            <summary>[Khách hàng] Bước 2: ký bằng OTP và đúng số phiên bản đang đọc. PDF được tạo ở job nền.</summary>
+        </member>
+        <member name="M:API.Controllers.HopDongController.TaiPdf(System.Int32)">
+            <summary>Tải PDF hợp đồng đã ký (người được xem hợp đồng).</summary>
+        </member>
+        <member name="M:API.Controllers.KhachHangController.TimTheoEmail(System.String)">
+            <summary>[Môi giới, Admin] Tra khách theo email để xem trạng thái KYC trước khi lập hợp đồng.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.Nop(Model.KycNopModel,Microsoft.AspNetCore.Http.IFormFile,Microsoft.AspNetCore.Http.IFormFile,Microsoft.AspNetCore.Http.IFormFile,System.Threading.CancellationToken)">
+            <summary>[Khách hàng] Nộp hồ sơ: ảnh mặt trước, mặt sau, chân dung (tùy chọn). JPG/PNG/WEBP, mỗi ảnh tối đa 5 MB.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.CuaToi">
+            <summary>[Khách hàng] Các hồ sơ mình đã nộp và kết quả.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.DanhSach(Model.KycTimKiemModel)">
+            <summary>[Admin] Danh sách hồ sơ, mặc định là Chờ duyệt.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.LayChiTiet(System.Int32)">
+            <summary>[Admin | Khách hàng: hồ sơ của mình] Chi tiết hồ sơ.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.Anh(System.Int32,System.String)">
+            <summary>[Admin | Khách hàng: hồ sơ của mình] Xem ảnh. loai: mat-truoc, mat-sau, chan-dung.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.Duyet(System.Int32)">
+            <summary>[Admin] Xác minh hồ sơ: khách được phép ký hợp đồng.</summary>
+        </member>
+        <member name="M:API.Controllers.KycController.TuChoi(System.Int32,Model.LyDoModel)">
+            <summary>[Admin] Từ chối hồ sơ kèm lý do; khách được nộp lại.</summary>
+        </member>
+        <member name="M:API.Controllers.TaiKhoanController.DangNhap(Model.DangNhapModel)">
+            <summary>Đăng nhập, nhận JWT.</summary>
+        </member>
+        <member name="T:API.Controllers.ThongBaoController">
+            <summary>Thông báo trong ứng dụng (duyệt tin, KYC, hợp đồng, hóa đơn) do thủ tục SQL tạo ra.</summary>
+        </member>
+        <member name="M:API.Controllers.ThongBaoController.DanhSach(Model.ThongBaoTimKiemModel)">
+            <summary>Thông báo của tôi.</summary>
+        </member>
+        <member name="M:API.Controllers.ThongBaoController.DaDoc(System.Int32)">
+            <summary>Đánh dấu một thông báo đã đọc.</summary>
+        </member>
+        <member name="M:API.Controllers.ThongBaoController.DaDocTatCa">
+            <summary>Đánh dấu tất cả đã đọc.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.TimCongKhai(Model.TinCongKhaiTimKiemModel)">
+            <summary>[Không cần đăng nhập] Khách tìm căn hộ: tin Đã duyệt, căn còn trống; lọc vị trí, giá, diện tích.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.DanhSach(Model.TinDangTimKiemModel)">
+            <summary>[Môi giới: tin của mình | Admin: mọi tin trừ Nháp] Danh sách tin đăng.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.LayChiTiet(System.Int32)">
+            <summary>Chi tiết tin. Khách vãng lai và khách hàng chỉ xem được tin Đã duyệt.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.Them(Model.TinDangThemModel)">
+            <summary>[Môi giới] Tạo tin cho căn hộ còn trống. guiDuyet=false: Nháp; true: Chờ duyệt.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.CapNhat(System.Int32,Model.TinDangCapNhatModel)">
+            <summary>[Môi giới] Sửa tin của mình. Tin Đã duyệt mà đổi giá/loại giao dịch sẽ về Chờ duyệt.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.GuiDuyet(System.Int32)">
+            <summary>[Môi giới] Gửi duyệt tin Nháp hoặc tin bị Trả lại (đã sửa xong).</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.Duyet(System.Int32,Model.TinDangDuyetModel)">
+            <summary>[Admin] Phê duyệt tin Chờ duyệt. Có thể đổi tỷ lệ hoa hồng.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.TraLai(System.Int32,Model.LyDoModel)">
+            <summary>[Admin] Trả lại tin Chờ duyệt, bắt buộc nhập lý do.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.XoaMem(System.Int32)">
+            <summary>[Môi giới: tin của mình | Admin] Xóa mềm tin đăng.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.ThemAnh(System.Int32,Microsoft.AspNetCore.Http.IFormFile,System.Boolean,System.Threading.CancellationToken)">
+            <summary>[Môi giới] Tải ảnh (JPG/PNG/WEBP, tối đa 5 MB) cho tin của mình.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.XoaAnh(System.Int32,System.Int32)">
+            <summary>[Môi giới] Gỡ ảnh khỏi tin của mình.</summary>
+        </member>
+        <member name="M:API.Controllers.TinDangController.LichSu(System.Int32)">
+            <summary>[Môi giới: tin của mình | Admin] Lịch sử tạo/sửa/duyệt tin (Audit log).</summary>
+        </member>
+        <member name="T:API.Controllers.YeuCauController">
+            <summary>Khách "chọn căn": gửi yêu cầu mua/thuê tới môi giới đăng tin.</summary>
+        </member>
+        <member name="M:API.Controllers.YeuCauController.Gui(Model.YeuCauGuiModel)">
+            <summary>[Khách hàng] Gửi yêu cầu cho một tin Đã duyệt.</summary>
+        </member>
+        <member name="M:API.Controllers.YeuCauController.DanhSach(Model.YeuCauTimKiemModel)">
+            <summary>[Khách hàng: của mình | Môi giới: cho tin của mình] Danh sách yêu cầu.</summary>
+        </member>
+        <member name="M:API.Controllers.YeuCauController.CapNhat(System.Int32,Model.YeuCauTrangThaiModel)">
+            <summary>[Môi giới] Đánh dấu yêu cầu Đã liên hệ / Đã đóng.</summary>
+        </member>
+        <member name="T:API.ErrorResponse">
+            <summary>Phản hồi lỗi thống nhất cho toàn bộ API.</summary>
+        </member>
+        <member name="T:API.Helpers.BoNhoDemDanhMuc">
+            <summary>
+            Lưu đệm danh mục dự án/căn hộ và báo cáo (Redis, hoặc bộ nhớ khi tắt Redis).
+            Mọi thay đổi chỉ cần đổi số phiên bản là toàn bộ khóa cũ hết hiệu lực.
+            </summary>
+        </member>
+        <member name="T:API.Helpers.LuuTruTep">
+            <summary>
+            Lưu tệp trên máy chủ; CSDL chỉ lưu đường dẫn.
+            - wwwroot/uploads/tin: ảnh tin đăng, ai cũng xem được.
+            - App_Data/kyc, App_Data/hopdong: giấy tờ tùy thân và PDF hợp đồng, KHÔNG phục vụ qua web,
+              chỉ trả về qua API có kiểm tra quyền.
+            </summary>
+        </member>
+        <member name="M:API.Helpers.LuuTruTep.TimTepRiengTu(System.String)">
+            <summary>Đường dẫn đầy đủ của tệp riêng tư, hoặc null nếu không có.</summary>
+        </member>
+        <member name="M:API.Helpers.LuuTruTep.KiemTraAnh(Microsoft.AspNetCore.Http.IFormFile,System.Threading.CancellationToken)">
+            <summary>Kiểm tra ảnh và trả về đuôi tệp theo nội dung thật.</summary>
+        </member>
+        <member name="M:API.Helpers.NguoiDungExtensions.LayMaTaiKhoan(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Mã tài khoản đang đăng nhập, luôn lấy từ JWT chứ không nhận từ client.</summary>
+        </member>
+        <member name="T:API.Helpers.XuatPdfHopDong">
+            <summary>Tạo tệp PDF hợp đồng nếu chưa có. Dùng chung cho job nền và API tải về.</summary>
+        </member>
+        <member name="T:API.OpenApi.ViDuJsonFilter">
+            <summary>
+            JSON mẫu trong Swagger. Mẫu mặc định ("string", 0) sẽ lọc ra danh sách rỗng hoặc bị từ chối,
+            nên để sẵn mẫu hợp lệ: chuỗi rỗng và null nghĩa là không lọc. Mã (maTinDang...) cần sửa theo dữ liệu thật.
+            </summary>
+        </member>
+    </members>
+</doc>

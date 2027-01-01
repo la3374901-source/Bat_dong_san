@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/thongbao.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="ThongBaoCtrl" ng-cloak>
+    <bds-header trang="thongbao"></bds-header>
+
+
+    <main class="container">
+        <div class="tieu-de">
+            <h1>Thông báo</h1>
+            <div>
+                <label class="mr-3 mb-0"><input type="checkbox" ng-model="loc.chiChuaDoc" ng-change="Tim()"> Chỉ chưa đọc</label>
+                <button class="btn btn-sm btn-outline-secondary" ng-click="DaDocTatCa()" ng-disabled="!ketQua.soChuaDoc">Đánh dấu đã đọc tất cả</button>
+            </div>
+        </div>
+
+        <div class="khung">
+            <div class="dong-thong-bao" ng-repeat="t in ketQua.duLieu" ng-class="{'chua-doc': !t.daDoc}">
+                <div class="d-flex justify-content-between">
+                    <b>{{t.tieuDe}}</b>
+                    <small class="text-muted">{{t.ngayTao | date:'dd/MM/yyyy HH:mm'}}</small>
+                </div>
+                <div>{{t.noiDung}}</div>
+                <a href="" class="small" ng-if="!t.daDoc" ng-click="DaDoc(t)">Đánh dấu đã đọc</a>
+            </div>
+            <div class="text-muted" ng-if="ketQua && !ketQua.duLieu.length">Không có thông báo.</div>
+        </div>
+        <bds-phan-trang tong="ketQua.tongSoBanGhi" loc="loc" tai="Tai()"></bds-phan-trang>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

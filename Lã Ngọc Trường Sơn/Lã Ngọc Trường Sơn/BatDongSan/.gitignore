@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+API/Logs/
+API/wwwroot/uploads/*
+!API/wwwroot/uploads/.gitkeep
+# Giấy tờ KYC và PDF hợp đồng
+API/App_Data/

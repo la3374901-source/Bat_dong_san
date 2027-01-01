@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa hồng</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/hoahong.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="HoaHongCtrl" ng-cloak>
+    <bds-header trang="hoahong"></bds-header>
+
+
+    <main class="container">
+        <div class="tieu-de">
+            <h1>{{laAdmin ? 'Hoa hồng môi giới' : 'Hoa hồng của tôi'}}</h1>
+            <form class="form-inline" ng-submit="Tim()">
+                <label class="mr-1 small">Từ</label>
+                <input type="date" class="form-control form-control-sm mr-2" ng-model="khoang.tuNgay">
+                <label class="mr-1 small">đến</label>
+                <input type="date" class="form-control form-control-sm mr-2" ng-model="khoang.denNgay">
+                <select class="form-control form-control-sm mr-2" ng-model="loc.trangThai">
+                    <option value="">Tất cả</option>
+                    <option>Chờ chi trả</option>
+                    <option>Đã chi trả</option>
+                    <option>Đã hủy</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">Xem</button>
+            </form>
+        </div>
+
+        <div class="luoi-so mb-3" ng-if="doanhThu">
+            <div class="khung"><div class="nhan-so">Hợp đồng đã ký</div><div class="so-lon">{{doanhThu.soHopDongDaKy}}</div></div>
+            <div class="khung"><div class="nhan-so">Giá trị hợp đồng</div><div class="so-lon">{{doanhThu.tongGiaTriHopDong | tien}}</div></div>
+            <div class="khung"><div class="nhan-so">Tổng hoa hồng</div><div class="so-lon">{{doanhThu.tongHoaHong | tien}}</div></div>
+            <div class="khung"><div class="nhan-so">Đã nhận</div><div class="so-lon">{{doanhThu.daChiTra | tien}}</div></div>
+            <div class="khung"><div class="nhan-so">Chờ chi trả</div><div class="so-lon">{{doanhThu.choChiTra | tien}}</div></div>
+        </div>
+
+        <div class="khung table-responsive">
+            <p class="mb-2" ng-if="ketQua">Tổng hoa hồng theo bộ lọc: <span class="gia">{{ketQua.tongHoaHong | dong}}</span></p>
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Hợp đồng</th><th ng-if="laAdmin">Môi giới</th><th class="text-right">Giá trị HĐ</th><th class="text-right">Tỷ lệ</th>
+                        <th class="text-right">Hoa hồng</th><th>Ngày tạo</th><th>Trạng thái</th><th ng-if="laAdmin"></th></tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="h in ketQua.duLieu">
+                        <td><a ng-href="chitiethopdong.html?id={{h.maHopDong}}">{{h.soHopDong}}</a></td>
+                        <td ng-if="laAdmin">{{h.tenMoiGioi}}</td>
+                        <td class="text-right text-nowrap">{{h.tongGiaTri | tien}}</td>
+                        <td class="text-right">{{h.tyLeHoaHong}}%</td>
+                        <td class="text-right text-nowrap">{{h.soTienHoaHong | dong}}</td>
+                        <td>{{h.ngayTao | date:'dd/MM/yyyy'}}</td>
+                        <td><span class="badge" ng-class="h.trangThai | mauTrangThai">{{h.trangThai}}</span></td>
+                        <td class="text-right" ng-if="laAdmin">
+                            <button class="btn btn-sm btn-primary" ng-if="h.trangThai === 'Chờ chi trả'" ng-click="ChiTra(h)">Chi trả</button>
+                        </td>
+                    </tr>
+                    <tr ng-if="ketQua && !ketQua.duLieu.length"><td colspan="8" class="text-muted">Chưa có hoa hồng.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <bds-phan-trang tong="ketQua.tongSoBanGhi" loc="loc" tai="Tai()"></bds-phan-trang>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>
