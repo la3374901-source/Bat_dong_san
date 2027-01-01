@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác minh KYC</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="angular/angular.min.js"></script>
+    <script src="angular/global.js"></script>
+    <script src="angular/kyc.js"></script>
+</head>
+<body ng-app="AppBatDongSan" ng-controller="KycCtrl" ng-cloak>
+    <bds-header trang="kyc"></bds-header>
+
+
+    <main class="container">
+        <div class="tieu-de"><h1>Xác minh danh tính (KYC)</h1></div>
+        <div class="row">
+            <div class="col-lg-5 mb-3">
+                <form class="khung" ng-submit="Nop()" ng-if="duocNop">
+                    <h5>Nộp hồ sơ</h5>
+                    <div class="form-group">
+                        <label>Loại giấy tờ</label>
+                        <select class="form-control" ng-model="form.loaiGiayTo">
+                            <option>CCCD</option>
+                            <option>Hộ chiếu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Số giấy tờ</label>
+                        <input class="form-control" ng-model="form.soCccd" placeholder="8 - 20 chữ số / chữ cái" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ảnh mặt trước (jpg, png, webp; tối đa 5 MB)</label>
+                        <input type="file" class="form-control-file" accept="image/*" bds-tep="Chon('anhMatTruoc', tep)">
+                        <small class="text-success" ng-if="tep.anhMatTruoc">Đã chọn: {{tep.anhMatTruoc.name}}</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Ảnh mặt sau</label>
+                        <input type="file" class="form-control-file" accept="image/*" bds-tep="Chon('anhMatSau', tep)">
+                        <small class="text-success" ng-if="tep.anhMatSau">Đã chọn: {{tep.anhMatSau.name}}</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Ảnh chân dung (không bắt buộc)</label>
+                        <input type="file" class="form-control-file" accept="image/*" bds-tep="Chon('anhChanDung', tep)">
+                        <small class="text-success" ng-if="tep.anhChanDung">Đã chọn: {{tep.anhChanDung.name}}</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Nộp hồ sơ</button>
+                </form>
+                <div class="khung" ng-if="danhSach && !duocNop">
+                    Bạn đã có hồ sơ đang chờ duyệt hoặc đã được xác minh, không cần nộp thêm.
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="khung table-responsive">
+                    <h5>Hồ sơ đã nộp</h5>
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Ngày nộp</th><th>Giấy tờ</th><th>Trạng thái</th><th>Lý do từ chối</th></tr></thead>
+                        <tbody>
+                            <tr ng-repeat="h in danhSach">
+                                <td>{{h.ngayNop | date:'dd/MM/yyyy HH:mm'}}</td>
+                                <td>{{h.loaiGiayTo}}</td>
+                                <td><span class="badge" ng-class="h.trangThai | mauTrangThai">{{h.trangThai}}</span></td>
+                                <td>{{h.lyDoTuChoi}}</td>
+                            </tr>
+                            <tr ng-if="danhSach && !danhSach.length"><td colspan="4" class="text-muted">Chưa nộp hồ sơ nào.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <bds-footer></bds-footer>
+</body>
+</html>

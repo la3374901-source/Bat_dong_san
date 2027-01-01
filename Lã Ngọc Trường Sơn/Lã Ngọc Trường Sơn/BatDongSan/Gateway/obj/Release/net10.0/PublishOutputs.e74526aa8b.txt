@@ -1,0 +1,15 @@
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Gateway.exe
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\ocelot.json
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Gateway.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Gateway.deps.json
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Gateway.runtimeconfig.json
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Gateway.pdb
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\FluentValidation.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\IPAddressRange.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Microsoft.AspNetCore.JsonPatch.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Microsoft.AspNetCore.MiddlewareAnalysis.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Microsoft.Extensions.DiagnosticAdapter.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Newtonsoft.Json.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Newtonsoft.Json.Bson.dll
+C:\Users\AnhDuc\AppData\Local\Temp\claude\s\543318118335\scratchpad\gw-gateway-193536\Ocelot.dll
